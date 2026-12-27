@@ -1,0 +1,15 @@
+{
+  "name": "clean-paste",
+  "version": "1.0.0",
+  "description": "CleanPaste — a zero-dependency, local-first browser utility for cleaning messy copied text and tabular data.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
