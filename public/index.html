@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CleanPaste is a local-first browser utility for cleaning messy copied text, lists, CSV, JSON, and Markdown tables."
+    />
+    <title>CleanPaste — clean messy copied text</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <rect x="3" y="5" width="18" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M11 5v4h10" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M18 18h11M24 13l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <h1>CleanPaste</h1>
+            <p>Clean messy copied text and tables. Everything stays in your browser.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="ghost" id="theme-toggle" aria-pressed="false">
+            Dark mode
+          </button>
+        </div>
+      </header>
+
+      <section class="presets" aria-label="Sample presets">
+        <span class="presets-label">Try a sample</span>
+        <div class="preset-list" id="preset-list"></div>
+      </section>
+
+      <section class="toolbar" aria-label="Transformations">
+        <div class="action-groups" id="action-groups"></div>
+        <div class="options" id="options"></div>
+        <div class="toolbar-row">
+          <label class="live-toggle">
+            <input type="checkbox" id="live-toggle" checked />
+            Live clean
+          </label>
+          <button type="button" class="primary" id="apply-btn">Clean now</button>
+          <button type="button" class="ghost" id="swap-btn">Use output as input</button>
+          <button type="button" class="ghost" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <main class="panes">
+        <section class="pane">
+          <div class="pane-head">
+            <h2>Paste</h2>
+            <span class="hint">Drop text here or paste with Ctrl/Cmd+V</span>
+          </div>
+          <textarea
+            id="input"
+            spellcheck="false"
+            placeholder="Paste messy notes, lists, CSV, JSON, or a Markdown table…"
+          ></textarea>
+        </section>
+        <section class="pane">
+          <div class="pane-head">
+            <h2>Cleaned</h2>
+            <div class="pane-actions">
+              <button type="button" class="ghost" id="copy-btn">Copy</button>
+              <button type="button" class="ghost" id="download-btn">Download</button>
+            </div>
+          </div>
+          <textarea
+            id="output"
+            spellcheck="false"
+            readonly
+            placeholder="Cleaned output appears here."
+          ></textarea>
+          <p class="error" id="error" hidden></p>
+        </section>
+      </main>
+
+      <footer class="stats" id="stats" aria-live="polite">
+        <div>
+          <strong>Input</strong>
+          <span data-stat="in-lines">0 lines</span>
+          <span data-stat="in-words">0 words</span>
+          <span data-stat="in-chars">0 characters</span>
+          <span data-stat="in-unique">0 unique lines</span>
+          <span data-stat="in-tokens">~0 tokens</span>
+        </div>
+        <div>
+          <strong>Output</strong>
+          <span data-stat="out-lines">0 lines</span>
+          <span data-stat="out-words">0 words</span>
+          <span data-stat="out-chars">0 characters</span>
+          <span data-stat="out-unique">0 unique lines</span>
+          <span data-stat="out-tokens">~0 tokens</span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
